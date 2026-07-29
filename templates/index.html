@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn AI Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1> Customer Churn AI Assistant</h1>
+
+    <p class="subtitle">
+    Ask questions about the Customer Churn Prediction project.
+    </p>
+
+    <div id="chat-box"></div>
+
+    <textarea
+        id="question"
+        placeholder="Ask something about the Customer Churn project..."
+    ></textarea>
+
+    <button onclick="askQuestion()">
+        Send
+    </button>
+
+</div>
+
+<script>
+
+async function askQuestion(){
+
+    const input=document.getElementById("question");
+    const question=input.value.trim();
+
+    if(question===""){
+
+    alert("Please enter a question.");
+
+    return;
+
+    }
+    const chat=document.getElementById("chat-box");
+
+    chat.innerHTML += `
+        <div class="user">
+            <b>You</b><br>
+            ${question}
+        </div>
+    `;
+
+    chat.innerHTML += `
+        <div class="bot" id="loading">
+            <b>AI</b><br>
+            Thinking...
+        </div>
+    `;
+
+    chat.scrollTop=chat.scrollHeight;
+
+    input.value="";
+
+    const response=await fetch("/ask",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+            question:question
+        })
+
+    });
+
+    const data=await response.json();
+
+    document.getElementById("loading").remove();
+
+    chat.innerHTML += `
+        <div class="bot">
+            <b>AI</b><br>
+            ${data.answer}
+        </div>
+    `;
+
+    chat.scrollTop=chat.scrollHeight;
+
+}
+
+document.getElementById("question").addEventListener("keydown",function(e){
+
+    if(e.key==="Enter" && !e.shiftKey){
+
+        e.preventDefault();
+
+        askQuestion();
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

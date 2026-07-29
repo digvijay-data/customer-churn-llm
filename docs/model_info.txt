@@ -1,0 +1,44 @@
+Machine Learning Model Information
+
+Objective
+
+Predict whether a customer will churn.
+
+Target Variable
+
+Churn
+
+Algorithms Evaluated
+
+Logistic Regression
+Decision Tree
+Random Forest
+Gradient Boosting
+AdaBoost
+XGBoost
+CatBoost
+LightGBM
+
+Evaluation Metrics
+
+Accuracy
+Precision
+Recall
+F1 Score
+ROC AUC Score
+
+Final Model
+
+The best-performing model is selected after comparing all evaluation metrics.
+
+Model Deployment
+
+The trained model is saved using Pickle.
+The Flask web application loads the saved model and predicts customer churn based on user inputs.
+
+Future Improvements
+
+Use Deep Learning.
+Deploy on Cloud.
+Add Explainable AI (SHAP).
+Integrate Large Language Models using Retrieval-Augmented Generation (RAG).

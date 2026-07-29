@@ -1,0 +1,87 @@
+tenure
+
+CustomerID
+
+A unique identifier assigned to every customer.
+
+Gender
+
+Represents whether the customer is Male or Female.
+
+SeniorCitizen
+
+Indicates whether the customer is a senior citizen.
+
+Partner
+
+Shows whether the customer has a partner.
+
+Dependents
+
+Shows whether the customer has dependents.
+
+Tenure
+
+Represents the number of months the customer has stayed with the company.
+
+PhoneService
+
+Indicates whether the customer has phone service.
+
+MultipleLines
+
+Shows whether multiple phone lines are active.
+
+InternetService
+
+Represents the type of internet service.
+
+OnlineSecurity
+
+Shows whether online security service is enabled.
+
+OnlineBackup
+
+Shows whether online backup service is enabled.
+
+DeviceProtection
+
+Shows whether device protection is enabled.
+
+TechSupport
+
+Shows whether technical support is enabled.
+
+StreamingTV
+
+Shows whether streaming TV service is enabled.
+
+StreamingMovies
+
+Shows whether streaming movie service is enabled.
+
+Contract
+
+Represents the contract type such as Month-to-Month, One Year, or Two Year.
+
+PaperlessBilling
+
+Shows whether paperless billing is enabled.
+
+PaymentMethod
+
+Represents the payment method used by the customer.
+
+MonthlyCharges
+
+Represents the monthly bill amount.
+
+TotalCharges
+
+Represents the total amount paid by the customer during the subscription period.
+
+Churn
+
+Target variable.
+Yes means customer leaves.
+No means customer stays.
