@@ -1,0 +1,113 @@
+[
+  {
+    "method": "vector",
+    "questions": 40,
+    "hit@1": 0.85,
+    "hit@3": 1.0,
+    "mrr": 0.921,
+    "answer_accuracy": 0.925,
+    "follow_up_accuracy": 0.833,
+    "refusal_accuracy": 1.0,
+    "misses": [
+      {
+        "question": "Why use ROC-AUC instead of accuracy?",
+        "rank": 2,
+        "correct": false
+      },
+      {
+        "question": "How did XGBoost and Random Forest score?",
+        "rank": 2,
+        "correct": false
+      },
+      {
+        "question": "How does tenure affect churn?",
+        "rank": 2,
+        "correct": true
+      },
+      {
+        "question": "Does tech support reduce churn?",
+        "rank": 2,
+        "correct": true
+      },
+      {
+        "question": "How does the app explain a prediction?",
+        "rank": 2,
+        "correct": true
+      },
+      {
+        "question": "What should we offer customers who pay by electronic check?",
+        "rank": 3,
+        "correct": false
+      }
+    ]
+  },
+  {
+    "method": "bm25",
+    "questions": 40,
+    "hit@1": 0.925,
+    "hit@3": 1.0,
+    "mrr": 0.958,
+    "answer_accuracy": 0.9,
+    "follow_up_accuracy": 0.833,
+    "refusal_accuracy": 1.0,
+    "misses": [
+      {
+        "question": "Why use ROC-AUC instead of accuracy?",
+        "rank": 1,
+        "correct": false
+      },
+      {
+        "question": "Which model was selected and how accurate is it?",
+        "rank": 3,
+        "correct": false
+      },
+      {
+        "question": "How did XGBoost and Random Forest score?",
+        "rank": 1,
+        "correct": false
+      },
+      {
+        "question": "Are senior citizens more likely to leave?",
+        "rank": 2,
+        "correct": true
+      },
+      {
+        "question": "What should we offer customers who pay by electronic check?",
+        "rank": 2,
+        "correct": false
+      }
+    ]
+  },
+  {
+    "method": "hybrid",
+    "questions": 40,
+    "hit@1": 0.925,
+    "hit@3": 1.0,
+    "mrr": 0.963,
+    "answer_accuracy": 0.925,
+    "follow_up_accuracy": 0.833,
+    "refusal_accuracy": 1.0,
+    "misses": [
+      {
+        "question": "Why use ROC-AUC instead of accuracy?",
+        "rank": 1,
+        "correct": false
+      },
+      {
+        "question": "How did XGBoost and Random Forest score?",
+        "rank": 2,
+        "correct": false
+      },
+      {
+        "question": "Are senior citizens more likely to leave?",
+        "rank": 2,
+        "correct": true
+      },
+      {
+        "question": "What should we offer customers who pay by electronic check?",
+        "rank": 2,
+        "correct": false
+      }
+    ]
+  }
+]

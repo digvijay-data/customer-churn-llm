@@ -22,4 +22,4 @@ Customers without Tech Support churn 42% of the time and customers without Onlin
 Senior citizens churn 41%, customers with paperless billing 34%, customers without a partner 33% and without dependents 31%.
 
 ## How the app explains a prediction
-For every customer, the app lists each attribute whose segment churns at least 25% more than the 27% average, for example "Month-to-month: 43% vs 27% average", together with a retention action.
+The app explains every prediction in two ways. First, the model's own contributions (SHAP values from CatBoost) show which features pushed this customer's risk up or down, for example tenure of 3 months, being a new customer, fiber optic internet and a month-to-month contract. Second, it lists each attribute whose segment churns at least 25% more than the 27% average, for example "Month-to-month: 43% vs 27% average", together with a retention action.

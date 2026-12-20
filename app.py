@@ -21,6 +21,7 @@ SUGGESTED_QUESTIONS = [
     "How can we reduce churn for month-to-month customers?",
     "How is TotalCharges cleaned?",
     "What does the JSON API return?",
+    "How do I deploy it?",
 ]
 
 
@@ -29,6 +30,7 @@ def status() -> dict:
         "mode": "llm" if config.GROQ_API_KEY else "offline",
         "llm": config.GROQ_MODEL if config.GROQ_API_KEY else None,
         "embeddings": resolve_backend(),
+        "retrieval": config.RETRIEVAL,
     }
 
 
@@ -43,8 +45,11 @@ def ask():
     question = payload.get("question") if isinstance(payload, dict) else None
     if not isinstance(question, str):
         return jsonify({"error": "Send JSON like {\"question\": \"...\"}"}), 400
+    history = payload.get("history") or []
+    if not isinstance(history, list):
+        return jsonify({"error": "history must be a list of {role, content} turns"}), 400
     try:
-        answer = ask_question(question, llm=get_llm())
+        answer = ask_question(question, llm=get_llm(), history=history)
     except ValueError as e:
         return jsonify({"error": str(e)}), 400
     except Exception:  # LLM/network failure: tell the user, keep the app alive

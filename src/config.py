@@ -23,6 +23,11 @@ GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 CHUNK_SIZE = 600
 CHUNK_OVERLAP = 80
 TOP_K = 5
+# "hybrid" = BM25 keywords + vector search merged with reciprocal rank fusion (default)
+# "vector" = FAISS only, "bm25" = keywords only (used by the evaluation to compare)
+RETRIEVAL = os.getenv("RETRIEVAL", "hybrid")
+# How many earlier turns of the chat are used for follow-up questions
+MAX_HISTORY_TURNS = 3
 MAX_QUESTION_CHARS = 500
 
 NO_ANSWER = "I don't have enough information in my knowledge base."

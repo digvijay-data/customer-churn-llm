@@ -50,12 +50,19 @@ def index_dir(backend: str) -> Path:
 def build_index(backend: str | None = None, folder: Path | None = None) -> FAISS:
     backend = resolve_backend(backend)
     chunks = split_documents(load_documents(folder))
+    # Each chunk is embedded with its section title in front once more, so a chunk from the
+    # middle of a long section still "knows" its topic and the title words weigh more.
+    texts = [f"{c.metadata['section']}\n{c.page_content}" for c in chunks]
     if backend == "tfidf":
-        embeddings = TfidfEmbeddings().fit([c.page_content for c in chunks])
+        embeddings = TfidfEmbeddings().fit(texts)
         embeddings.save(index_dir(backend))
     else:
         embeddings = get_huggingface_embeddings()
-    store = FAISS.from_documents(chunks, embeddings)
+    vectors = embeddings.embed_documents(texts)
+    store = FAISS.from_embeddings(
+        [(c.page_content, v) for c, v in zip(chunks, vectors, strict=True)],
+        embeddings, metadatas=[c.metadata for c in chunks],
+    )
     store.save_local(str(index_dir(backend)))
     return store
 

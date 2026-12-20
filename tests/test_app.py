@@ -42,4 +42,19 @@ def test_ask_handles_llm_failure(monkeypatch):
 
 def test_health():
     body = client().get("/health").get_json()
-    assert body == {"status": "ok", "mode": "offline", "llm": None, "embeddings": "tfidf"}
+    assert body == {"status": "ok", "mode": "offline", "llm": None, "embeddings": "tfidf", "retrieval": "hybrid"}
+
+
+def test_ask_with_history_answers_follow_up():
+    r = client().post("/ask", json={
+        "question": "And contract type?",
+        "history": [{"role": "user", "content": "How does tenure affect churn?"},
+                    {"role": "assistant", "content": "New customers churn most."}],
+    })
+    assert r.status_code == 200
+    assert r.get_json()["sources"][0]["section"] == "Contract type"
+
+
+def test_ask_rejects_bad_history():
+    r = client().post("/ask", json={"question": "hi", "history": "nope"})
+    assert r.status_code == 400

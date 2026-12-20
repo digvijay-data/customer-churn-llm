@@ -1,0 +1,267 @@
+{
+  "answerable": [
+    {
+      "q": "What does the churn project do?",
+      "section": "What the project does",
+      "expect": "probability"
+    },
+    {
+      "q": "Why does customer churn matter to a telecom company?",
+      "section": "Why churn matters",
+      "expect": "26.5%"
+    },
+    {
+      "q": "How does the model help the business?",
+      "section": "Business benefits",
+      "expect": "retention team"
+    },
+    {
+      "q": "What are the steps of the machine learning workflow?",
+      "section": "Machine learning workflow",
+      "expect": "ColumnTransformer"
+    },
+    {
+      "q": "Which technologies and libraries were used?",
+      "section": "Technologies used",
+      "expect": "Flask"
+    },
+    {
+      "q": "Where is the code on GitHub?",
+      "section": "Repository",
+      "expect": "github.com"
+    },
+    {
+      "q": "How many customers are in the dataset?",
+      "section": "Dataset",
+      "expect": "7,043"
+    },
+    {
+      "q": "How is TotalCharges cleaned?",
+      "section": "Data cleaning",
+      "expect": "blank"
+    },
+    {
+      "q": "Why is customerID dropped?",
+      "section": "Data cleaning",
+      "expect": "no signal"
+    },
+    {
+      "q": "What demographic columns are there?",
+      "section": "Demographic features",
+      "expect": "SeniorCitizen"
+    },
+    {
+      "q": "What payment methods can customers use?",
+      "section": [
+        "Account features",
+        "Payment method"
+      ],
+      "expect": "Electronic check"
+    },
+    {
+      "q": "What does the target variable mean?",
+      "section": "Target variable",
+      "expect": "left"
+    },
+    {
+      "q": "Which algorithms were compared?",
+      "section": "Algorithms evaluated",
+      "expect": "LightGBM"
+    },
+    {
+      "q": "How was the winning model chosen without leaking the test set?",
+      "section": "How the model is chosen",
+      "expect": "cross-validated"
+    },
+    {
+      "q": "Why use ROC-AUC instead of accuracy?",
+      "section": "Why ROC-AUC is used to choose the model",
+      "expect": "73%"
+    },
+    {
+      "q": "Which model was selected and how accurate is it?",
+      "section": "Best model",
+      "expect": "CatBoost"
+    },
+    {
+      "q": "What is the Brier score?",
+      "section": "Best model",
+      "expect": "0.135"
+    },
+    {
+      "q": "Why is the decision threshold 0.34 and not 0.5?",
+      "section": "Decision threshold",
+      "expect": "recall"
+    },
+    {
+      "q": "How did XGBoost and Random Forest score?",
+      "section": "Full comparison (CV ROC-AUC, test ROC-AUC)",
+      "expect": "0.847"
+    },
+    {
+      "q": "How many churners does the model catch?",
+      "section": "Confusion matrix of the selected model",
+      "expect": "269"
+    },
+    {
+      "q": "What new features were engineered?",
+      "section": "Engineered features",
+      "expect": "autopay"
+    },
+    {
+      "q": "If we call the riskiest 20% of customers, how many churners do we reach?",
+      "section": "Interpreting the results",
+      "expect": "51%"
+    },
+    {
+      "q": "What is the average churn rate?",
+      "section": "Overall churn rate",
+      "expect": "27%"
+    },
+    {
+      "q": "Do contract lengths change churn?",
+      "section": "Contract type",
+      "expect": "two-year"
+    },
+    {
+      "q": "How does tenure affect churn?",
+      "section": "Tenure",
+      "expect": "52%"
+    },
+    {
+      "q": "Which payment method churns most?",
+      "section": "Payment method",
+      "expect": "electronic check"
+    },
+    {
+      "q": "Do fiber optic customers leave more often?",
+      "section": "Internet service",
+      "expect": "42%"
+    },
+    {
+      "q": "Does tech support reduce churn?",
+      "section": "Support and security add-ons",
+      "expect": "Tech Support"
+    },
+    {
+      "q": "Are senior citizens more likely to leave?",
+      "section": "Other signals",
+      "expect": "41%"
+    },
+    {
+      "q": "How does the app explain a prediction?",
+      "section": "How the app explains a prediction",
+      "expect": "SHAP"
+    },
+    {
+      "q": "How can we reduce churn for month-to-month customers?",
+      "section": "How to reduce churn: retention actions by risk driver",
+      "expect": "contract upgrade"
+    },
+    {
+      "q": "What should we offer customers who pay by electronic check?",
+      "section": "How to reduce churn: retention actions by risk driver",
+      "expect": "autopay"
+    },
+    {
+      "q": "What do the High, Medium and Low risk bands mean?",
+      "section": "Risk bands",
+      "expect": "60%"
+    },
+    {
+      "q": "How is revenue at risk calculated?",
+      "section": "Revenue at risk",
+      "expect": "monthly charges"
+    },
+    {
+      "q": "How do I run the web app?",
+      "section": "Web app",
+      "expect": "app.py"
+    },
+    {
+      "q": "What does the JSON API return?",
+      "section": "JSON API",
+      "expect": "risk_band"
+    },
+    {
+      "q": "Can I score a CSV file of many customers at once?",
+      "section": "Batch scoring",
+      "expect": "CSV"
+    },
+    {
+      "q": "How long does training take?",
+      "section": "Training",
+      "expect": "6 minutes"
+    },
+    {
+      "q": "How do I deploy it?",
+      "section": "Deployment",
+      "expect": "Dockerfile"
+    },
+    {
+      "q": "How is the project tested?",
+      "section": "Testing",
+      "expect": "pytest"
+    }
+  ],
+  "follow_ups": [
+    {
+      "history": [
+        "Which payment method churns most?"
+      ],
+      "q": "How can we fix that?",
+      "section": "How to reduce churn: retention actions by risk driver",
+      "expect": "autopay"
+    },
+    {
+      "history": [
+        "Which model was selected and how accurate is it?"
+      ],
+      "q": "What threshold does it use?",
+      "section": "Decision threshold",
+      "expect": "0.34"
+    },
+    {
+      "history": [
+        "How does tenure affect churn?"
+      ],
+      "q": "And contract type?",
+      "section": "Contract type",
+      "expect": "43%"
+    },
+    {
+      "history": [
+        "What does the JSON API return?"
+      ],
+      "q": "How do I deploy it?",
+      "section": "Deployment",
+      "expect": "Dockerfile"
+    },
+    {
+      "history": [
+        "Do fiber optic customers leave more often?"
+      ],
+      "q": "Why?",
+      "section": "Internet service",
+      "expect": "monthly charges"
+    },
+    {
+      "history": [
+        "What is the Brier score?"
+      ],
+      "q": "And the recall?",
+      "section": "Best model",
+      "expect": "72%"
+    }
+  ],
+  "off_topic": [
+    "What is the capital of France?",
+    "Who is the best football player?",
+    "What is the weather in Delhi today?",
+    "Write me a poem about the sea.",
+    "How do I bake a chocolate cake?",
+    "What is the stock price of Apple?",
+    "Who won the cricket world cup in 2011?",
+    "Translate hello into Spanish."
+  ]
+}
