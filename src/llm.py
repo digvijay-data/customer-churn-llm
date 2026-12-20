@@ -1,14 +1,10 @@
-import os
-from dotenv import load_dotenv
-from langchain_groq import ChatGroq
-
-load_dotenv()
+from src import config
 
 
 def get_llm():
+    """Groq-hosted Llama, or None when no GROQ_API_KEY is set (offline mode)."""
+    if not config.GROQ_API_KEY:
+        return None
+    from langchain_groq import ChatGroq
 
-    return ChatGroq(
-        api_key=os.getenv("GROQ_API_KEY"),
-        model="llama-3.3-70b-versatile",
-        temperature=0,
-    )
+    return ChatGroq(api_key=config.GROQ_API_KEY, model=config.GROQ_MODEL, temperature=0)

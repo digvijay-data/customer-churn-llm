@@ -1,4 +1,9 @@
 venv/
+.venv/
 .env
 __pycache__/
 *.pyc
+.pytest_cache/
+.ruff_cache/
+# FAISS indexes are rebuilt from knowledge_base/ (python -m src.ingest, or automatically on first question)
+vectorstore/

@@ -1,114 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customer Churn AI Assistant</title>
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Churn AI Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
-
-<div class="container">
-
-    <h1> Customer Churn AI Assistant</h1>
-
-    <p class="subtitle">
-    Ask questions about the Customer Churn Prediction project.
-    </p>
-
-    <div id="chat-box"></div>
-
-    <textarea
-        id="question"
-        placeholder="Ask something about the Customer Churn project..."
-    ></textarea>
-
-    <button onclick="askQuestion()">
-        Send
-    </button>
-
+<div class="layout">
+  <aside>
+    <h1>Customer Churn<br>AI Assistant</h1>
+    <p class="muted">Ask anything about the <a href="https://github.com/digvijay-data/customer-churn-prediction" target="_blank" rel="noopener">Customer Churn Prediction</a> project: data, models, results, churn drivers, retention actions, API.</p>
+    <div class="status">
+      <div><span>Answers</span><b>{{ 'Groq · ' ~ status.llm if status.mode == 'llm' else 'Offline (extractive)' }}</b></div>
+      <div><span>Retrieval</span><b>FAISS · {{ 'MiniLM embeddings' if status.embeddings == 'huggingface' else 'TF-IDF embeddings' }}</b></div>
+    </div>
+    <h2>Try asking</h2>
+    <div class="suggestions">
+      {% for q in suggestions %}<button class="chip" type="button">{{ q }}</button>{% endfor %}
+    </div>
+  </aside>
+  <main>
+    <div id="chat-box">
+      <div class="msg bot intro">Hi! I answer from the project's own documentation and show the sections I used. If something isn't in the docs, I'll say so instead of guessing.</div>
+    </div>
+    <form id="ask-form">
+      <textarea id="question" placeholder="Ask about the churn project… (Enter to send)" maxlength="500" rows="2"></textarea>
+      <button id="send" type="submit">Send</button>
+    </form>
+  </main>
 </div>
-
 <script>
+const chat = document.getElementById("chat-box");
+const input = document.getElementById("question");
+const sendBtn = document.getElementById("send");
 
-async function askQuestion(){
-
-    const input=document.getElementById("question");
-    const question=input.value.trim();
-
-    if(question===""){
-
-    alert("Please enter a question.");
-
-    return;
-
-    }
-    const chat=document.getElementById("chat-box");
-
-    chat.innerHTML += `
-        <div class="user">
-            <b>You</b><br>
-            ${question}
-        </div>
-    `;
-
-    chat.innerHTML += `
-        <div class="bot" id="loading">
-            <b>AI</b><br>
-            Thinking...
-        </div>
-    `;
-
-    chat.scrollTop=chat.scrollHeight;
-
-    input.value="";
-
-    const response=await fetch("/ask",{
-
-        method:"POST",
-
-        headers:{
-            "Content-Type":"application/json"
-        },
-
-        body:JSON.stringify({
-            question:question
-        })
-
-    });
-
-    const data=await response.json();
-
-    document.getElementById("loading").remove();
-
-    chat.innerHTML += `
-        <div class="bot">
-            <b>AI</b><br>
-            ${data.answer}
-        </div>
-    `;
-
-    chat.scrollTop=chat.scrollHeight;
-
+function addMessage(cls, text) {
+  const div = document.createElement("div");
+  div.className = "msg " + cls;
+  div.textContent = text;            // textContent: never inject HTML from user or model
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return div;
 }
 
-document.getElementById("question").addEventListener("keydown",function(e){
+function addSources(parent, sources, mode) {
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  const tag = document.createElement("span");
+  tag.className = "tag " + mode;
+  tag.textContent = mode === "llm" ? "LLM answer" : "Offline answer";
+  meta.appendChild(tag);
+  for (const s of sources) {
+    const src = document.createElement("span");
+    src.className = "source";
+    src.textContent = s.source.replace(/^\d+_/, "").replace(".md", "") + " › " + s.section;
+    meta.appendChild(src);
+  }
+  parent.appendChild(meta);
+}
 
-    if(e.key==="Enter" && !e.shiftKey){
+async function ask(question) {
+  question = question.trim();
+  if (!question) return;
+  addMessage("user", question);
+  input.value = "";
+  sendBtn.disabled = true;
+  const pending = addMessage("bot pending", "Thinking…");
+  try {
+    const res = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question })
+    });
+    const data = await res.json();
+    pending.remove();
+    if (!res.ok) { addMessage("bot error", data.error || "Something went wrong."); return; }
+    const msg = addMessage("bot", data.answer);
+    addSources(msg, data.sources, data.mode);
+  } catch (e) {
+    pending.remove();
+    addMessage("bot error", "Could not reach the server.");
+  } finally {
+    sendBtn.disabled = false;
+    chat.scrollTop = chat.scrollHeight;
+  }
+}
 
-        e.preventDefault();
-
-        askQuestion();
-
-    }
-
+document.getElementById("ask-form").addEventListener("submit", e => { e.preventDefault(); ask(input.value); });
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(input.value); }
 });
-
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => ask(b.textContent)));
 </script>
-
 </body>
-
 </html>

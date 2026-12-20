@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: customer-churn-llm
+    runtime: python
+    # Free-tier friendly: skips PyTorch and uses the TF-IDF embeddings.
+    buildCommand: pip install -r requirements-dev.txt && python -m src.ingest --backend tfidf
+    startCommand: gunicorn app:app --timeout 120
+    healthCheckPath: /health
+    envVars:
+      - key: EMBEDDING_BACKEND
+        value: tfidf
+      - key: GROQ_API_KEY
+        sync: false
